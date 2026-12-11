@@ -280,7 +280,7 @@
 
   <div class="title-block">
     <h1>UK Merchant Charge Calculator</h1>
-    <p class="subtitle">Calculates the full GBP amount to charge, grossing up the 3% merchant fee</p>
+    <p class="subtitle">Calculates the full GBP amount to charge, grossing up the 3.5% merchant fee</p>
   </div>
 
   <div class="card">
@@ -319,7 +319,7 @@
         <label for="markup">Markup</label>
         <div class="input-prefix"><span>GBP</span><input type="number" id="markup" min="0" step="0.01" value="0" /></div>
 
-        <span class="line" style="color: var(--text-muted);">Merchant fee (3%, grossed up)</span>
+        <span class="line" style="color: var(--text-muted);">Merchant fee (3.5%, grossed up)</span>
         <span class="line value" id="fee" style="color: var(--text-muted);">£0.00</span>
 
         <span class="line total-line">Total markup with merchant fee</span>
@@ -379,7 +379,7 @@
     var subtotal = num(ticket) + num(txn) + num(seat);
     var markupVal = num(markup);
     var base = subtotal + markupVal;
-    var total = base / (1 - 0.03);
+    var total = base / (1 - 0.035);
     var fee = total - base;
     var markupWithFee = markupVal + fee;
 
@@ -425,7 +425,7 @@
     lines.push(pad('Subtotal', gbp.format(state.subtotal), W));
     lines.push('');
     lines.push(pad('Markup', gbp.format(state.markup), W));
-    lines.push(pad('Merchant fee (3%, grossed up)', gbp.format(state.fee), W));
+    lines.push(pad('Merchant fee (3.5%, grossed up)', gbp.format(state.fee), W));
     lines.push(pad('Total markup with merchant fee', gbp.format(state.markupWithFee), W));
     lines.push(bar);
     lines.push(pad('AMOUNT TO CHARGE', gbp.format(state.total), W));
@@ -468,7 +468,7 @@
     rows.push('<tr><td colspan="2" style="padding:6px 0;"></td></tr>');
 
     row('Markup',                         gbp.format(state.markup));
-    row('Merchant fee (3%, grossed up)',  gbp.format(state.fee));
+    row('Merchant fee (3.5%, grossed up)',  gbp.format(state.fee));
     row('Total markup with merchant fee', gbp.format(state.markupWithFee), { border: true, strong: true });
 
     return [

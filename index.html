@@ -38,7 +38,7 @@
     justify-content: center;
   }
 
-  .container { max-width: 640px; width: 100%; margin: 0 auto; }
+  .container { max-width: 860px; width: 100%; margin: 0 auto; }
 
   .brand { text-align: center; margin-bottom: 2.5rem; }
   .brand img { max-width: 220px; height: auto; display: block; margin: 0 auto; }
@@ -63,7 +63,7 @@
 
   .choice-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
@@ -123,7 +123,7 @@
     text-transform: uppercase;
   }
 
-  @media (max-width: 500px) {
+  @media (max-width: 720px) {
     body { padding: 2rem 1rem; }
     .choice-grid { grid-template-columns: 1fr; }
     .brand img { max-width: 170px; }
@@ -145,7 +145,7 @@
 
   <div class="title-block">
     <h1>Merchant charge calculators</h1>
-    <p class="subtitle">Choose the region you're charging in</p>
+    <p class="subtitle">Choose a calculator</p>
   </div>
 
   <div class="choice-grid">
@@ -200,8 +200,32 @@
       </div>
       <h2 class="choice-title">United Kingdom</h2>
       <p class="choice-desc">Itemized calculator with markup &amp; fee gross-up</p>
-      <span class="choice-meta">GBP &middot; 3% fee</span>
+      <span class="choice-meta">GBP &middot; 3.5% fee</span>
     </a>
+
+    <a class="choice" href="billback.html">
+      <div class="choice-flag" aria-label="United Kingdom">
+        <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <clipPath id="ukflag2"><rect width="60" height="30"/></clipPath>
+          </defs>
+          <rect width="60" height="30" fill="#012169"/>
+          <g clip-path="url(#ukflag2)">
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
+            <path d="M0,0 L30,15"   stroke="#C8102E" stroke-width="2" transform="translate(0,1.5)"/>
+            <path d="M30,15 L60,30" stroke="#C8102E" stroke-width="2" transform="translate(0,-1.5)"/>
+            <path d="M60,0 L30,15"  stroke="#C8102E" stroke-width="2" transform="translate(0,1.5)"/>
+            <path d="M30,15 L0,30"  stroke="#C8102E" stroke-width="2" transform="translate(0,-1.5)"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+          </g>
+        </svg>
+      </div>
+      <h2 class="choice-title">GBP bill-back</h2>
+      <p class="choice-desc">Paid on the Chai card in USD or EUR, billed to the client in GBP</p>
+      <span class="choice-meta">GBP &middot; live rate + 1% &middot; 3.5% fee</span>
+    </a>
+
 
   </div>
 
