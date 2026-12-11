@@ -1,0 +1,50 @@
+/* Chai merchant calculators: page layout on top of the Chai web layer (chai-tokens.css + chai-bundle.css). */
+html, body { margin: 0; }
+body.chai-web { min-height: 100vh; display: flex; flex-direction: column; }
+.chai-web .hdr { position: sticky; top: 0; z-index: 20; }
+.chai-web .hdr-right { gap: 26px; }
+.chai-web main { flex: 1; width: 100%; max-width: var(--web-max); margin: 0 auto; padding: 36px clamp(16px, 3vw, 32px) 56px; }
+.chai-web .head { margin-bottom: 26px; }
+.chai-web .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+.chai-web .stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.chai-web .panel .form-row:last-child .field { margin-bottom: 0; }
+.chai-web .field input::placeholder { color: var(--web-muted); }
+.chai-web .field input.amt, .chai-web .field .ro.amt { font-variant-numeric: tabular-nums; }
+.chai-web .field input:disabled { background: var(--web-tile); border-color: transparent; color: var(--ink-secondary); }
+.chai-web .field input.caps { text-transform: uppercase; letter-spacing: .08em; }
+.chai-web .field input.caps::placeholder { letter-spacing: 0; text-transform: none; }
+.chai-web .field .seg button { height: 44px; flex: 1 1 0; white-space: nowrap; }
+.chai-web .check { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); cursor: pointer; margin-top: 14px; }
+.chai-web .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.chai-web .ratebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-secondary); }
+.chai-web .summary { position: sticky; top: calc(var(--web-header) + 20px); }
+.chai-web .summary .row .k small { display: block; font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+.chai-web .summary .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chai-web .summary .go:hover { background: #000; }
+.chai-web .summary .acts { display: flex; gap: 10px; }
+.chai-web .summary .acts .mini { flex: 1; justify-content: center; }
+.chai-web .hero { padding: 28px 0 34px; display: flex; flex-direction: column; gap: 10px; }
+.chai-web .tile .meta { font-size: 13px; color: var(--ink-secondary); }
+.chai-web .site-foot { background: var(--web-band); border-top: 1px solid var(--web-hairline); padding: 18px clamp(16px, 3vw, 32px); font-size: 13px; color: var(--ink-secondary); text-align: center; }
+.chai-web .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--surface); border-radius: var(--radius-pill); padding: 10px 20px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; white-space: nowrap; }
+.chai-web .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.chai-web [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .chai-web .layout { grid-template-columns: minmax(0, 1fr); }
+  .chai-web .summary { position: static; }
+}
+@media (max-width: 640px) {
+  .chai-web .hdr { height: 64px; gap: 14px; padding: 0 16px; }
+  .chai-web .brand img { height: 30px; }
+  .chai-web .brand i, .chai-web .brand strong { display: none; }
+  .chai-web .hdr-right { gap: 18px; }
+  .chai-web .hdr-right a { padding: 20px 0 18px; }
+  .chai-web main { padding-top: 24px; }
+  .chai-web .app-h { font-size: 28px; }
+  .chai-web .hero-h { font-size: 32px; }
+  .chai-web .summary { top: auto; }
+}
+@media print {
+  .chai-web .hdr { position: static; }
+  .chai-web .summary .go, .chai-web .summary .acts, .chai-web .toast { display: none; }
+}

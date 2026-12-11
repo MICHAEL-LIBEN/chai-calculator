@@ -1,0 +1,176 @@
+/* Chai Travel Advisors · web layer
+   Lifted from the live Airline Directory (air.chaitravel.com, styles.css v22) and rewritten on this system's tokens.
+   Everything is scoped under .chai-web so it never touches documents or the letterhead.
+   Fonts: load Playfair Display (400,500,600, italic 400) and Inter (400,500,600) from Google Fonts. */
+
+.chai-web{background:var(--surface);color:var(--ink);font:15px/1.5 var(--font-web);-webkit-text-size-adjust:100%}
+.chai-web *{box-sizing:border-box}
+.chai-web a{color:var(--accent);text-decoration:none}
+.chai-web a:hover{text-decoration:underline}
+.chai-web button{font:inherit}
+.chai-web :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chai-web h1,.chai-web h2,.chai-web h3{font-weight:500}
+
+/* header */
+.chai-web .hdr{display:flex;align-items:center;gap:24px;height:var(--web-header);padding:0 var(--web-pad);border-bottom:1px solid var(--web-hairline);background:var(--surface)}
+.chai-web .brand{display:flex;align-items:center;gap:16px;color:var(--ink)}
+.chai-web .brand:hover{text-decoration:none}
+.chai-web .brand img{height:34px;width:auto;display:block}
+.chai-web .brand i{width:1px;height:26px;background:var(--web-hairline);display:block}
+.chai-web .brand strong{font-family:var(--font-serif);font-weight:500;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.chai-web .hdr-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14px;color:var(--ink-secondary)}
+.chai-web .hdr-right a{color:var(--ink-secondary);font-weight:500;padding:24px 0 22px;border-bottom:2px solid transparent}
+.chai-web .hdr-right a:hover{color:var(--ink);text-decoration:none}
+.chai-web .hdr-right a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.chai-web .avatar{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12px}
+
+/* buttons */
+.chai-web .mini{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--web-line);background:var(--surface);color:var(--ink);font-weight:500;font-size:14px;cursor:pointer}
+.chai-web .mini:hover{border-color:var(--ink);text-decoration:none}
+.chai-web .mini.dark{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chai-web .btn{display:flex;align-items:center;gap:14px;width:100%;height:54px;padding:0 20px;border:1px solid var(--web-line);border-radius:var(--radius-web-control);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.chai-web .btn:hover{border-color:var(--ink);background:var(--web-band)}
+.chai-web .btn svg{width:22px;height:22px;flex-shrink:0}
+
+/* chips */
+.chai-web .chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:var(--radius-pill);white-space:nowrap}
+.chai-web .chip.ok{background:var(--status-ok-bg);color:var(--status-ok)}
+.chai-web .chip.warn{background:var(--status-warn-bg);color:var(--status-warn)}
+.chai-web .chip.no{background:var(--status-neutral-bg);color:var(--ink-secondary)}
+.chai-web .queue{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--web-tile);padding:2px 8px;border-radius:6px;white-space:nowrap}
+
+/* sign in */
+.chai-web .login{max-width:400px;margin:0 auto;padding:48px var(--web-pad);text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.chai-web .login img{width:160px;height:auto}
+.chai-web .login h2{margin:0;font-family:var(--font-serif);font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.chai-web .login p{margin:0;color:var(--ink-secondary);font-size:16px}
+.chai-web .login p em{font-family:var(--font-serif);font-style:italic;color:var(--accent)}
+.chai-web .login .btns{width:100%;display:flex;flex-direction:column;gap:12px}
+.chai-web .login .or{width:100%;display:flex;align-items:center;gap:14px;color:var(--web-muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.chai-web .login .or::before,.chai-web .login .or::after{content:"";flex:1;height:1px;background:var(--web-hairline)}
+.chai-web .login input{width:100%;height:50px;padding:0 16px;border:1px solid var(--web-line);border-radius:var(--radius-web-control);font:inherit;background:var(--surface);color:var(--ink)}
+.chai-web .login input.code{text-align:center;font-size:22px;letter-spacing:.25em;font-variant-numeric:tabular-nums}
+.chai-web .login .foot{font-size:12px;color:var(--web-muted)}
+
+/* search + filters */
+.chai-web .kicker{margin:0;font-size:13px;color:var(--accent);font-weight:600}
+.chai-web .hero-h{margin:0;font-family:var(--font-serif);font-weight:400;font-size:48px;line-height:1.1;letter-spacing:-.01em}
+.chai-web .search{display:flex;align-items:center;gap:12px;background:var(--web-tile);border:1px solid var(--web-hairline);border-radius:var(--radius-pill);padding:0 10px 0 20px;height:56px}
+.chai-web .search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.chai-web .search input::placeholder{color:var(--web-muted)}
+.chai-web .seg{display:flex;gap:10px;flex-wrap:wrap}
+.chai-web .seg button{height:40px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--web-hairline);background:var(--surface);color:var(--ink);font-weight:500;font-size:14px;cursor:pointer}
+.chai-web .seg button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* carrier tiles */
+.chai-web .grp h3{margin:0;font-family:var(--font-serif);font-weight:500;font-size:24px;letter-spacing:-.01em}
+.chai-web .grp h3 small{font-family:var(--font-web);font-size:14px;color:var(--ink-secondary);font-weight:400;margin-left:8px}
+.chai-web .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--space-4)}
+.chai-web .tile{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--web-line);border-radius:var(--radius-web-card);padding:18px 18px 16px;min-height:132px;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chai-web .tile:hover{text-decoration:none;border-color:#8F99A8;box-shadow:var(--shadow-lift);transform:translateY(-2px)}
+.chai-web .lgbox{width:104px;height:52px;border-radius:var(--radius-web-logo);background:var(--surface);border:1px solid var(--web-hairline);display:flex;align-items:center;justify-content:center;padding:6px 8px;position:relative;overflow:hidden}
+.chai-web .lgbox img{width:100%;height:100%;object-fit:contain}
+.chai-web .lgbox .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:20px;font-weight:500;color:var(--accent);background:var(--web-tile)}
+.chai-web .tile .codeline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chai-web .tile .code{font-family:var(--font-serif);font-size:16px;letter-spacing:.08em;color:var(--accent);font-weight:500}
+.chai-web .tile .nm{font-size:18px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chai-web .tile .txt{display:flex;flex-direction:column;gap:3px;margin-top:auto}
+
+/* cards, contacts, quick dial, callout */
+.chai-web .sec h3{margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:24px;letter-spacing:-.01em}
+.chai-web .card{background:var(--surface);border:1px solid var(--web-hairline);border-radius:var(--radius-web-card);padding:var(--web-card-pad);display:flex;flex-direction:column;gap:14px}
+.chai-web .card.people{padding:6px 24px;gap:0}
+.chai-web .contact{display:flex;flex-direction:column;gap:6px;font-size:15px;padding:20px 0;border-top:1px solid var(--web-hairline)}
+.chai-web .contact:first-child{border-top:0}
+.chai-web .contact .lab{color:var(--ink-secondary);font-size:14px}
+.chai-web .contact .name{font-weight:600;font-size:22px;line-height:1.2}
+.chai-web .tel{font-family:var(--font-serif);font-size:22px;color:var(--ink)}
+.chai-web .tlab{font-family:var(--font-web);font-size:11px;color:var(--web-muted);margin-left:8px;text-transform:uppercase;letter-spacing:.06em}
+.chai-web .quick{background:var(--ink);color:#F4F6FA;border-radius:var(--radius-web-card);padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.chai-web .quick h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ink-muted);font-weight:600}
+.chai-web .quick a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#F4F6FA;border-bottom:1px solid #35373D;padding-bottom:10px}
+.chai-web .quick a:last-child{border-bottom:0;padding-bottom:0}
+.chai-web .quick a:hover{text-decoration:none}
+.chai-web .quick .tel{color:#F4F6FA}
+.chai-web .chai-note{display:flex;gap:14px;align-items:flex-start;background:var(--accent-soft);border-radius:var(--radius-web-card);padding:18px 22px;margin:0;font-size:14px}
+.chai-web .chai-note.admin{background:var(--status-warn-bg)}
+
+/* support desks + tables */
+.chai-web .desks,.chai-web .tbl{background:var(--surface);border:1px solid var(--web-hairline);border-radius:var(--radius-web-card);overflow:hidden}
+.chai-web .desk{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(150px,1fr) minmax(150px,1fr);gap:10px 20px;padding:16px 22px;border-bottom:1px solid var(--web-hairline)}
+.chai-web .desk:last-child{border-bottom:0}
+.chai-web .desk:hover{background:var(--web-band)}
+.chai-web .desk .sub{font-size:13px;color:var(--ink-secondary)}
+.chai-web .desk .tel{font-size:18px}
+.chai-web table{border-collapse:collapse;width:100%;font-size:14px}
+.chai-web th{text-align:left;padding:14px 22px;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-secondary);border-bottom:1px solid var(--web-hairline)}
+.chai-web td{padding:16px 22px;border-bottom:1px solid var(--web-hairline);vertical-align:top;line-height:1.4}
+.chai-web tbody tr:last-child td{border-bottom:0}
+.chai-web tbody tr:hover td{background:var(--web-band)}
+.chai-web .pdf::before{content:"PDF";font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--surface);background:var(--ink);padding:3px 6px;border-radius:5px;margin-right:8px;vertical-align:1px}
+.chai-web .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--status-ok)}
+.chai-web .soon{color:var(--status-warn);font-weight:500}
+.chai-web .soon .dot{background:var(--status-warn)}
+
+/* ---------- web apps (added from ChaiQ 2.1) ---------- */
+/* extra chips and small row actions */
+.chai-web .chip.bad{background:var(--status-bad-bg);color:var(--status-bad)}
+.chai-web .chip.info{background:var(--accent-soft);color:var(--accent)}
+.chai-web .mini.sm{height:36px;padding:0 14px;font-size:13px}
+.chai-web .act{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--radius-pill);border:1px solid var(--web-hairline);background:transparent;font-size:12.5px;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.chai-web .act:hover{border-color:var(--accent);text-decoration:none}
+.chai-web .act.bad{color:var(--status-bad)}
+.chai-web .act.bad:hover{border-color:var(--status-bad)}
+/* page head */
+.chai-web .app-h{margin:6px 0 0;font-family:var(--font-serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em}
+/* stat tiles */
+.chai-web .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--space-4)}
+.chai-web .stat{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--web-line);border-radius:var(--radius-web-card);padding:16px 20px;min-width:0}
+.chai-web .stat .lab{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-secondary)}
+.chai-web .stat .val{font-family:var(--font-serif);font-size:30px;line-height:1.05;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums}
+.chai-web .stat .meta{font-size:13px;color:var(--ink-secondary)}
+/* toolbar */
+.chai-web .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chai-web .toolbar .search{flex:1 1 320px;max-width:520px;height:44px;padding-left:16px}
+.chai-web .toolbar .search input{font-size:15px}
+.chai-web .toolbar .seg button{height:36px;padding:0 14px;font-size:13px}
+.chai-web .pick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-secondary)}
+.chai-web .pick select{height:38px;border:1px solid var(--web-hairline);border-radius:var(--radius-pill);padding:0 14px;font:inherit;font-weight:500;color:var(--ink);background:var(--surface)}
+/* data table: a rounded card; codes and numbers stay in Inter, never monospace */
+.chai-web .tbl{overflow-x:auto}
+.chai-web .tbl th{padding:13px 10px 12px;white-space:nowrap}
+.chai-web .tbl td{padding:11px 10px;font-size:13.5px;vertical-align:middle}
+.chai-web .tbl th:first-child,.chai-web .tbl td:first-child{padding-left:20px}
+.chai-web .tbl th:last-child,.chai-web .tbl td:last-child{padding-right:20px}
+.chai-web .tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chai-web .tbl .acts{text-align:right;white-space:nowrap}
+.chai-web .tbl .acts .act{margin-left:4px}
+.chai-web .tbl tfoot td{font-weight:600;border-top:2px solid var(--ink)}
+.chai-web .tti{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--web-tile);color:var(--accent);align-items:center;justify-content:center;vertical-align:middle}
+.chai-web .tti svg{width:15px;height:15px}
+/* group card: one vendor, one pair */
+.chai-web .group{border:1px solid var(--web-line);border-radius:var(--radius-web-card);overflow:hidden;background:var(--surface);margin-bottom:22px}
+.chai-web .group .gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 20px;background:var(--web-band);border-bottom:1px solid var(--web-hairline)}
+.chai-web .group .gh .gn{font-family:var(--font-serif);font-weight:500;font-size:19px;letter-spacing:-.01em}
+.chai-web .group .gh .gm{font-size:13px;color:var(--ink-secondary)}
+.chai-web .group .gh .due{margin-left:auto;font-family:var(--font-serif);font-size:21px;font-variant-numeric:tabular-nums lining-nums}
+.chai-web .group .tbl{border:0;border-radius:0}
+/* panel */
+.chai-web .panel{background:var(--surface);border:1px solid var(--web-hairline);border-radius:var(--radius-web-card);padding:20px 22px}
+.chai-web .panel h3{margin:0 0 16px;font-family:var(--font-serif);font-weight:500;font-size:22px;letter-spacing:-.01em}
+/* form fields */
+.chai-web .form-row{display:flex;flex-wrap:wrap;gap:0 18px}
+.chai-web .field{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 220px;margin-bottom:14px}
+.chai-web .field label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-secondary)}
+.chai-web .field label em{font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;color:var(--web-muted);margin-left:6px}
+.chai-web .field input,.chai-web .field select,.chai-web .field .ro{height:44px;padding:0 14px;border:1px solid var(--web-line);border-radius:var(--radius-web-control);background:var(--surface);color:var(--ink);font:inherit;min-width:0}
+.chai-web .field input:focus,.chai-web .field select:focus{border-color:var(--ink);outline:none}
+.chai-web .field .ro{display:flex;align-items:center;background:var(--web-tile);border-color:transparent;font-weight:500}
+/* summary panel: light; the charcoal .quick panel stays for the quick-dial list */
+.chai-web .summary{background:var(--web-band);border:1px solid var(--web-hairline);border-radius:var(--radius-web-card);padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.chai-web .summary h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-secondary);font-weight:600}
+.chai-web .summary .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--web-hairline);padding-bottom:10px;font-size:14px}
+.chai-web .summary .row .k{color:var(--ink-secondary)}
+.chai-web .summary .row .v{font-weight:500;text-align:right}
+.chai-web .summary .row .v.big{font-family:var(--font-serif);font-weight:400;font-size:28px;font-variant-numeric:tabular-nums lining-nums}
+.chai-web .summary .go{height:50px;border-radius:var(--radius-web-control);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;border:0;cursor:pointer}
